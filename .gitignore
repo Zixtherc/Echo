@@ -1,0 +1,42 @@
+# ---------- секреты (пароль Wi-Fi и т.п.) ----------
+# настоящий файл с секретами не коммитится, шаблон secrets.example.h можно
+src/secrets.h
+include/secrets.h
+secrets.h
+*.env
+.env
+
+# ---------- PlatformIO ----------
+.pio/
+.vscode
+
+# ---------- Python ----------
+venv/
+.venv/
+**/venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+*.spec
+.pytest_cache/
+
+# ---------- модель Vosk (скачивается отдельно, весит ~50 МБ) ----------
+pc/models/*
+!pc/models/.gitkeep
+
+# ---------- записи голоса (личные данные, тестовые файлы) ----------
+pc/samples/*.wav
+*.wav
+
+# ---------- логи ----------
+*.log
+logs/
+
+# ---------- редакторы и ОС ----------
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

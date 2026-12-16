@@ -1,0 +1,97 @@
+{
+  "commands": {
+    "pc": {
+      "turn_off": {
+        "phrases": [
+          "выключи компьютер"
+        ],
+        "action": "pc_power_off",
+        "delay": 10
+      },
+      "restart": {
+        "phrases": [
+          "перезапусти компьютер",
+          "рестарт компьютера",
+          "перезагрузка компьютера"
+        ],
+        "action": "pc_restart",
+        "delay": 10
+      },
+      "lock": {
+        "phrases": [
+          "заблокируй компьютер"
+        ],
+        "action": "pc_lock"
+      }
+    },
+
+    "echo": {
+      "cancel": {
+        "phrases": [
+          "отмени команду"
+        ],
+        "action": "cancel"
+      }
+    },
+
+    "media": {
+      "play": {
+        "phrases": [
+          "включи музыку"
+        ],
+        "action": "media_play"
+      },
+      "pause": {
+        "phrases": [
+          "включи музыку на паузу"
+        ],
+        "action": "media_play"
+      },
+      "next": {
+        "phrases": [
+          "включи следующий трек"
+        ],
+        "action": "media_next"
+      },
+      "prev": {
+        "phrases": [
+          "включи прошлый трек"
+        ],
+        "action": "media_prev"
+      },
+      "volume_up": {
+        "phrases": [
+          "увеличь громкость"
+        ],
+        "action": "media_up"
+      },
+      "volume_down": {
+        "phrases": [
+          "уменьши громкость"
+        ],
+        "action": "media_down"
+      }
+    },
+
+    "applications": {
+      "browser": {
+        "phrases": [
+          "открой браузер"
+        ],
+        "action": "open_browser"
+      },
+      "telegram": {
+        "phrases": [
+          "открой телеграм"
+        ],
+        "action": "open_telegram"
+      },
+      "vscode": {
+        "phrases": [
+          "открой визуал студио код"
+        ],
+        "action": "open_vscode"
+      }
+    }
+  }
+}
