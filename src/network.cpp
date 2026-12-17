@@ -1,10 +1,12 @@
 #include "network.h"
+#include "secrets.h"
 
 WebServer server(80);
-// String pendingSsid = "";
-// String pendingPass = "";
-String pendingSsid = "";
-String pendingPass = "";
+
+String pendingSsid = WIFI_SSID;
+String pendingPass = WIFI_PASS;
+
+
 WiFiClient client;
 unsigned long lastTry = 0;
 
