@@ -10,20 +10,12 @@ export function Titlebar() {
         height: "36px",
         backgroundColor: "#0d1017",
         display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
+        justifyContent: "flex-end",
         paddingLeft: "14px",
         userSelect: "none",
         borderBottom: "1px solid #1e2433",
       }}
     >
-      <div
-        data-tauri-drag-region
-        style={{ fontSize: "13px", color: "#64748b", fontWeight: 500 }}
-      >
-        Echo Studio
-      </div>
-
       <div style={{ display: "flex", height: "100%" }}>
         <button
           onClick={() => appWindow.minimize()}
