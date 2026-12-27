@@ -1,97 +1,138 @@
 {
   "commands": {
-    "pc": {
-      "turn_off": {
+    "applications": {
+      "browser": {
+        "action": "open_browser",
         "phrases": [
-          "выключи компьютер"
-        ],
-        "action": "pc_power_off",
-        "delay": 10
+          "открой браузер"
+        ]
+      },
+      "telegram": {
+        "action": "open_telegram",
+        "phrases": [
+          "открой телеграм"
+        ]
+      },
+      "vscode": {
+        "action": "open_vscode",
+        "phrases": [
+          "открой визуал студио код"
+        ]
+      }
+    },
+    "echo": {
+      "cancel": {
+        "action": "cancel",
+        "phrases": [
+          "отмени команду"
+        ]
+      }
+    },
+    "media": {
+      "next": {
+        "action": "media_next",
+        "phrases": [
+          "включи следующий трек"
+        ]
+      },
+      "pause": {
+        "action": "media_play",
+        "phrases": [
+          "включи музыку на паузу"
+        ]
+      },
+      "play": {
+        "action": "media_play",
+        "phrases": [
+          "включи музыку"
+        ]
+      },
+      "prev": {
+        "action": "media_prev",
+        "phrases": [
+          "включи прошлый трек"
+        ]
+      },
+      "volume_down": {
+        "action": "media_down",
+        "phrases": [
+          "уменьши громкость"
+        ]
+      },
+      "volume_up": {
+        "action": "media_up",
+        "phrases": [
+          "увеличь громкость"
+        ]
+      }
+    },
+    "pc": {
+      "lock": {
+        "action": "pc_lock",
+        "phrases": [
+          "заблокируй компьютер"
+        ]
       },
       "restart": {
+        "action": "pc_restart",
+        "delay": 10,
         "phrases": [
           "перезапусти компьютер",
           "рестарт компьютера",
           "перезагрузка компьютера"
-        ],
-        "action": "pc_restart",
-        "delay": 10
+        ]
       },
-      "lock": {
+      "turn_off": {
+        "action": "pc_power_off",
+        "delay": 10,
         "phrases": [
-          "заблокируй компьютер"
-        ],
-        "action": "pc_lock"
+          "выключи компьютер"
+        ]
       }
-    },
-
-    "echo": {
-      "cancel": {
-        "phrases": [
-          "отмени команду"
-        ],
-        "action": "cancel"
-      }
-    },
-
-    "media": {
-      "play": {
-        "phrases": [
-          "включи музыку"
-        ],
-        "action": "media_play"
-      },
-      "pause": {
-        "phrases": [
-          "включи музыку на паузу"
-        ],
-        "action": "media_play"
-      },
-      "next": {
-        "phrases": [
-          "включи следующий трек"
-        ],
-        "action": "media_next"
-      },
-      "prev": {
-        "phrases": [
-          "включи прошлый трек"
-        ],
-        "action": "media_prev"
-      },
-      "volume_up": {
-        "phrases": [
-          "увеличь громкость"
-        ],
-        "action": "media_up"
-      },
-      "volume_down": {
-        "phrases": [
-          "уменьши громкость"
-        ],
-        "action": "media_down"
-      }
-    },
-
-    "applications": {
-      "browser": {
-        "phrases": [
-          "открой браузер"
-        ],
-        "action": "open_browser"
-      },
-      "telegram": {
-        "phrases": [
-          "открой телеграм"
-        ],
-        "action": "open_telegram"
-      },
-      "vscode": {
-        "phrases": [
-          "открой визуал студио код"
-        ],
-        "action": "open_vscode"
-      }
+    }
+  },
+  "scenes": {
+    "sleep_mode": {
+      "blocks": [
+        {
+          "cancelable": true,
+          "category": "trigger",
+          "delaySec": 2,
+          "id": "1",
+          "isTrigger": true,
+          "subtitle": "Готовлюсь ко сну",
+          "title": "Сказать Сон",
+          "type": "voice"
+        },
+        {
+          "category": "system",
+          "id": "2",
+          "subtitle": "Закрыть Discord",
+          "title": "Закрыть приложение",
+          "type": "action"
+        },
+        {
+          "category": "system",
+          "delaySec": 1,
+          "id": "3",
+          "subtitle": "На 08:00 утра",
+          "title": "Включить будильник",
+          "type": "action"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1-2",
+          "source": "1",
+          "target": "2"
+        },
+        {
+          "id": "e2-3",
+          "source": "2",
+          "target": "3"
+        }
+      ],
+      "name": "Готовлюсь ко сну"
     }
   }
 }

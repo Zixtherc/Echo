@@ -7,17 +7,22 @@ import {
   type Edge,
   type Connection,
 } from "@xyflow/react";
-
 import { useState, useCallback } from "react";
 
+
 import "./App.css";
+import { invoke } from "@tauri-apps/api/core";
+
 import { Titlebar } from "./components/Titlebar";
 import { Sidebar } from "./components/Sidebar";
 import { SceneHeader } from "./components/SceneHeader";
 import { SceneCanvas, type AppNode } from "./components/SceneCanvas";
 import { Inspector } from "./components/Inspector";
 import { StatusBar } from "./components/StatusBar";
-import { BlockData } from "./types/blocs";
+import { BlockCategory, BlockData } from "./types/blocs";
+
+
+
 
 const INITIAL_NODES: AppNode[] = [
   {
@@ -27,7 +32,7 @@ const INITIAL_NODES: AppNode[] = [
     data: {
       id: "1",
       type: "voice",
-      title: "Сказать привет",
+      title: "Сказать Сон",
       category: "trigger",
       subtitle: "Готовлюсь ко сну",
       isTrigger: true,
@@ -42,7 +47,7 @@ const INITIAL_NODES: AppNode[] = [
     data: {
       id: "2",
       type: "action",
-      title: "Выключить свет",
+      title: "Закрыть приложение",
       category: "system",
       subtitle: "Закрыть Discord",
     },
@@ -54,7 +59,7 @@ const INITIAL_NODES: AppNode[] = [
     data: {
       id: "3",
       type: "action",
-      title: "Поставить будильник",
+      title: "Включить будильник",
       category: "system",
       subtitle: "На 08:00 утра",
       delaySec: 1,
@@ -66,6 +71,48 @@ const INITIAL_EDGES: Edge[] = [
   { id: "e1-2", source: "1", target: "2" },
   { id: "e2-3", source: "2", target: "3" },
 ];
+
+type NodePreset = Omit<BlockData, "id">;
+
+const NODE_PRESETS: Record<BlockCategory, NodePreset> = {
+  trigger: {
+    type: "voice_trigger",
+    title: "Голосовая команда",
+    category: "trigger",
+    subtitle: "Триггер запуска",
+    isTrigger: true,
+  },
+  system: {
+    type: "system_action",
+    title: "Системная команда",
+    category: "system",
+    subtitle: "Действие в ОС",
+  },
+  media: {
+    type: "media_control",
+    title: "Управление медиа",
+    category: "media",
+    subtitle: "Воспроизведение и звук",
+  },
+  delay: {
+    type: "delay",
+    title: "Задержка",
+    category: "delay",
+    subtitle: "Ожидание перед шагом",
+    delaySec: 1,
+  },
+  danger: {
+    type: "danger_action",
+    title: "Опасное действие",
+    category: "danger",
+    subtitle: "Требует подтверждения",
+    cancelable: true,
+  },
+};
+
+
+
+
 
 export function App() {
   const [activeTab, setActiveTab] = useState("scenes");
@@ -90,29 +137,34 @@ export function App() {
     [setEdges]
   );
 
-  const handleAddBlock = () => {
-    const newId = String(Date.now());
+  const handleAddBlock = (presetKey: string = 'system') => {
+    const preset = NODE_PRESETS[presetKey as BlockCategory] ?? NODE_PRESETS.system;
+    const offset = (nodes.length % 5) * 35;
+    const newId = `node-${Date.now()}`;
     const newNode: AppNode = {
       id: newId,
       type: "actionNode",
-      position: { x: 250, y: 250 },
+      position: {
+        x: 250 + offset,
+        y: 150 + offset,
+      },
       data: {
         id: newId,
-        type: "action",
-        title: "Новый блок",
-        category: "system",
+        ...preset,
       },
     };
-    setNodes((prev) => [...prev, newNode]);
+
+    setNodes((nds) => [...nds, newNode]);
     setSelectedId(newId);
   };
+
 
   return (
     <div className="app-layout">
       <Titlebar />
 
       <div className="app-body">
-        <Sidebar activeTab={activeTab} onSelectTab={setActiveTab} />
+        <Sidebar activeTab={activeTab} onSelectTab={setActiveTab} isNodeConnected={false} />
 
         <main className="app-main">
           {activeTab === "scenes" && (
@@ -120,12 +172,21 @@ export function App() {
               <SceneHeader
                 sceneName="Готовлюсь ко сну"
                 onTestVoice={() => console.log("Тест голоса")}
-                onSave={() =>
-                  console.log("Сохранение", {
-                    blocks: nodes.map((n) => n.data),
-                    edges,
-                  })
-                }
+                onSave={async () => {
+                  try {
+                    await invoke("save_scene", {
+                      sceneKey: "sleep_mode",
+                      sceneData: {
+                        name: "Готовлюсь ко сну",
+                        blocks: nodes.map((n) => n.data),
+                        edges,
+                      },
+                    });
+                    console.log("Сохранено в commands.json!");
+                  } catch (error) {
+                    console.error("Ошибка сохранения:", error);
+                  }
+                }}
               />
 
               <div className="scene-workspace">

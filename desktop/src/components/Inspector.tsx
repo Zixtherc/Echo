@@ -1,10 +1,18 @@
 import "../styles/Inspector.css";
-import { BlockData } from "../types/blocs";
+import { BlockData, BlockCategory } from "../types/blocs";
 
 interface BlockEditorProps {
   selectedBlock: BlockData | null;
   onChange: (update: BlockData) => void;
 }
+
+const CATEGORIES: { value: BlockCategory; label: string }[] = [
+  { value: "trigger", label: "Триггер (зелёный)" },
+  { value: "system", label: "Система (синий)" },
+  { value: "media", label: "Медиа (фиолетовый)" },
+  { value: "delay", label: "Задержка (оранжевый)" },
+  { value: "danger", label: "Опасное действие (красный)" },
+];
 
 export function Inspector({ selectedBlock, onChange }: BlockEditorProps) {
   if (!selectedBlock) {
@@ -32,6 +40,39 @@ export function Inspector({ selectedBlock, onChange }: BlockEditorProps) {
           onChange={(e) => onChange({ ...selectedBlock, title: e.target.value })}
           className="inspector__input"
         />
+      </div>
+
+      <div className="inspector__field">
+        <label className="inspector__label">Описание / команда</label>
+        <input
+          type="text"
+          placeholder="Например: Закрыть Discord"
+          value={selectedBlock.subtitle ?? ""}
+          onChange={(e) =>
+            onChange({ ...selectedBlock, subtitle: e.target.value })
+          }
+          className="inspector__input"
+        />
+      </div>
+
+      <div className="inspector__field">
+        <label className="inspector__label">Категория</label>
+        <select
+          value={selectedBlock.category}
+          onChange={(e) =>
+            onChange({
+              ...selectedBlock,
+              category: e.target.value as BlockCategory,
+            })
+          }
+          className="inspector__select"
+        >
+          {CATEGORIES.map((cat) => (
+            <option key={cat.value} value={cat.value}>
+              {cat.label}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div className="inspector__field">
