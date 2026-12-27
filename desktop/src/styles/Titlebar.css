@@ -1,0 +1,44 @@
+.titlebar {
+  height: 36px;
+  background-color: #0d1017;
+  display: flex;
+  justify-content: flex-end;
+  padding-left: 14px;
+  user-select: none;
+  border-bottom: 1px solid #1e2433;
+}
+
+.titlebar__controls {
+  display: flex;
+  height: 100%;
+}
+
+.titlebar__btn {
+  width: 48px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s ease-out;
+}
+
+.titlebar__btn--minimize:hover {
+  background-color: #38435d;
+  color: #bcc7f6;
+}
+
+.titlebar__btn--maximize:hover {
+  background-color: #39305c;
+  color: #c4b5fd;
+}
+
+.titlebar__btn--close:hover {
+  background-color: #e5486d;
+  color: #ffffff;
+}

@@ -1,0 +1,48 @@
+.status-bar {
+  height: 28px;
+  background-color: #090c11;
+  border-top: 1px solid #1e2433;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 11px;
+  color: #64748b;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.status-bar__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-bar__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #64748b;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.status-bar--listening .status-bar__dot {
+  background-color: #34d399;
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.5);
+}
+
+.status-bar__state {
+  color: #64748b;
+}
+
+.status-bar--listening .status-bar__state {
+  color: #94a3b8;
+}
+
+.status-bar__phrase {
+  color: #cbd5e1;
+}
+
+.status-bar__hint {
+  color: #475569;
+}

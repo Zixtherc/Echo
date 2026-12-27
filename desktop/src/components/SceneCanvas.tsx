@@ -1,25 +1,25 @@
+import "../styles/SceneCanvas.css";
 import { ActionNode } from "./ActionNode";
-
 import {
   ReactFlow,
   Background,
   BackgroundVariant,
+  type Node,
+  type Edge,
+  type OnNodesChange,
+  type OnEdgesChange,
+  type OnConnect,
 } from "@xyflow/react";
+import { BlockData } from "../types/blocs";
 
-import type {
-  Node,
-  Edge,
-  OnNodesChange,
-  OnEdgesChange,
-  OnConnect,
-} from "@xyflow/react";
+export type AppNode = Node<BlockData, "actionNode">;
 
 const nodeTypes = { actionNode: ActionNode };
 
 interface SceneCanvasProps {
-  nodes: Node[];
+  nodes: AppNode[];
   edges: Edge[];
-  onNodesChange: OnNodesChange;
+  onNodesChange: OnNodesChange<AppNode>;
   onEdgesChange: OnEdgesChange;
   onConnect: OnConnect;
   onSelectNode: (id: string | null) => void;
@@ -36,8 +36,12 @@ export function SceneCanvas({
   onAddNode,
 }: SceneCanvasProps) {
   return (
-    <div style={{ flex: 1, position: "relative", height: "100%" }}>
-      <button type="button" onClick={onAddNode}>
+    <div className="scene-canvas">
+      <button
+        type="button"
+        onClick={onAddNode}
+        className="scene-canvas__add-btn"
+      >
         + Добавить блок
       </button>
 
@@ -51,7 +55,7 @@ export function SceneCanvas({
         onNodeClick={(_, node) => onSelectNode(node.id)}
         onPaneClick={() => onSelectNode(null)}
         fitView
-        >
+      >
         <Background
           variant={BackgroundVariant.Dots}
           gap={22}

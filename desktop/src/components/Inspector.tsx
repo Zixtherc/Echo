@@ -1,3 +1,4 @@
+import "../styles/Inspector.css";
 import { BlockData } from "../types/blocs";
 
 interface BlockEditorProps {
@@ -8,54 +9,33 @@ interface BlockEditorProps {
 export function Inspector({ selectedBlock, onChange }: BlockEditorProps) {
   if (!selectedBlock) {
     return (
-      <div
-        style={{
-          height: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          color: "#475569",
-          fontSize: "13px",
-          textAlign: "center",
-          padding: "20px",
-        }}
-      >
+      <div className="inspector-empty">
         Выбери блок на холсте для настройки
       </div>
     );
   }
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-      <div style={{ borderBottom: "1px solid #1e2433", paddingBottom: "14px" }}>
-        <div
-          style={{
-            fontSize: "11px",
-            textTransform: "uppercase",
-            letterSpacing: "0.05em",
-            color: "#64748b",
-            marginBottom: "4px",
-          }}
-        >
-          Выбранный блок
-        </div>
-        <div style={{ fontSize: "16px", fontWeight: 600, color: "#f8fafc" }}>
+    <div className="inspector">
+      <div className="inspector__header">
+        <div className="inspector__subtitle">Выбранный блок</div>
+        <div className="inspector__title">
           {selectedBlock.title || "Без названия"}
         </div>
       </div>
 
-      <div style={fieldGroupStyle}>
-        <label style={labelStyle}>Название</label>
+      <div className="inspector__field">
+        <label className="inspector__label">Название</label>
         <input
           type="text"
           value={selectedBlock.title}
           onChange={(e) => onChange({ ...selectedBlock, title: e.target.value })}
-          style={inputStyle}
+          className="inspector__input"
         />
       </div>
 
-      <div style={fieldGroupStyle}>
-        <label style={labelStyle}>Время, секунд</label>
+      <div className="inspector__field">
+        <label className="inspector__label">Время, секунд</label>
         <input
           type="number"
           min={0}
@@ -63,49 +43,24 @@ export function Inspector({ selectedBlock, onChange }: BlockEditorProps) {
           onChange={(e) =>
             onChange({ ...selectedBlock, delaySec: Number(e.target.value) })
           }
-          style={inputStyle}
+          className="inspector__input"
         />
       </div>
 
-      <label
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "10px",
-          fontSize: "13px",
-          color: "#cbd5e1",
-          cursor: "pointer",
-          padding: "10px 12px",
-          borderRadius: "8px",
-          backgroundColor: "#141926",
-          border: "1px solid #1e2638",
-          userSelect: "none",
-        }}
-      >
+      <label className="inspector__checkbox-card">
         <input
           type="checkbox"
           checked={Boolean(selectedBlock.cancelable)}
           onChange={(e) =>
             onChange({ ...selectedBlock, cancelable: e.target.checked })
           }
-          style={{ display: "none" }}
+          className="inspector__checkbox-input"
         />
 
         <span
-          style={{
-            width: "16px",
-            height: "16px",
-            borderRadius: "5px",
-            border: selectedBlock.cancelable
-              ? "1px solid #f87171"
-              : "1px solid #334155",
-            backgroundColor: selectedBlock.cancelable ? "#f87171" : "#0b0e14",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            flexShrink: 0,
-            transition: "all 0.15s ease",
-          }}
+          className={`inspector__checkbox-box ${
+            selectedBlock.cancelable ? "inspector__checkbox-box--checked" : ""
+          }`.trim()}
         >
           {selectedBlock.cancelable && (
             <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
@@ -123,33 +78,9 @@ export function Inspector({ selectedBlock, onChange }: BlockEditorProps) {
         Можно отменить голосом
       </label>
 
-
-      <p style={{ fontSize: "11px", color: "#64748b", lineHeight: "1.5" }}>
+      <p className="inspector__hint">
         Скажи «отмени команду», пока идёт отсчёт времени.
       </p>
     </div>
   );
 }
-
-const fieldGroupStyle: React.CSSProperties = {
-  display: "flex",
-  flexDirection: "column",
-  gap: "6px",
-};
-
-const labelStyle: React.CSSProperties = {
-  fontSize: "12px",
-  color: "#94a3b8",
-  fontWeight: 500,
-};
-
-const inputStyle: React.CSSProperties = {
-  width: "100%",
-  padding: "9px 12px",
-  borderRadius: "8px",
-  border: "1px solid #263044",
-  backgroundColor: "#141926",
-  color: "#f8fafc",
-  fontSize: "13px",
-  outline: "none",
-};
